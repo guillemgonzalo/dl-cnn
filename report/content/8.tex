@@ -1,0 +1,20 @@
+\section{Interpretabilidad Médica con Grad-CAM}
+Uno de los mayores desafíos en el uso de Deep Learning para medicina es la naturaleza de "caja negra" de los modelos.
+
+\subsection{Implementación de Grad-CAM}
+Se han utilizado \textit{hooks} de PyTorch para extraer los gradientes y las activaciones de la última capa convolucional.
+
+\lstinputlisting[firstline=10, lastline=40, caption=Clase para la generación de mapas de activación.]{external/app/cnn/interpretability.py}
+
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{cc}
+        \includegraphics[width=0.45\textwidth]{external/images/gradcam/gradcam_1608_sr.jpg} & 
+        \includegraphics[width=0.45\textwidth]{external/images/gradcam/gradcam_2544_sr.jpg} \\
+        \includegraphics[width=0.45\textwidth]{external/images/gradcam/gradcam_3483_sr.jpg} & 
+        \includegraphics[width=0.45\textwidth]{external/images/gradcam/gradcam_4117_sr.jpg}
+    \end{tabular}
+    \caption{Ejemplos de mapas de calor Grad-CAM sobre lesiones del dataset.}
+\end{figure}
+
+Los mapas de activación (Grad-CAM) confirman que la red \textit{MelanomaNet} no está tomando decisiones basadas en artefactos irrelevantes del fondo (como el vello, la piel circundante sana o las marcas de medición), sino que focaliza su atención de manera precisa en la pigmentación central y en los bordes asimétricos de la lesión cutánea, alineándose de forma coherente con el criterio diagnóstico dermatológico humano.

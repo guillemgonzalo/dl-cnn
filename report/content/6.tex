@@ -1,0 +1,10 @@
+\section{Optimización de Hiperparámetros con Optuna}
+Para maximizar el rendimiento, se ha automatizado la búsqueda de hiperparámetros.
+
+\subsection{Función Objetivo}
+Se define una función que Optuna debe maximizar, la cual entrena el modelo con una configuración específica y devuelve la precisión obtenida.
+
+\lstinputlisting[firstline=16, lastline=41, caption=Función objetivo para la optimización de Optuna.]{external/app/cnn/hyperparam_search.py}
+
+\subsection{Resultados del Estudio}
+Tras 10 trials, se identificó la configuración óptima para el entrenamiento final.

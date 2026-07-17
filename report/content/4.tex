@@ -1,0 +1,21 @@
+\section{Análisis Exploratorio de Datos (EDA)}
+El análisis exploratorio de datos ha proporcionado evidencias estadísticas sólidas que justifican el uso de redes neuronales convolucionales.
+
+\subsection{Diferencias Significativas en Color}
+Los resultados obtenidos muestran que las lesiones malignas son significativamente más oscuras, con un brillo medio un 17\% inferior al de las muestras benignas. No obstante, el hallazgo más crítico es la \textbf{Heterogeneidad Cromática}: se ha detectado un incremento del 93\% en la varianza del canal rojo en lesiones malignas. Este dato es consistente con la teoría médica sobre la policromía en melanomas invasivos.
+
+\subsection{Análisis Visual}
+Se han generado diagramas de caja (\textit{Boxplots}) para visualizar la separación de estas métricas. Aunque existe un solapamiento en algunas variables, la combinación de heterogeneidad total y asimetría proporciona una base de decisión clara para el clasificador. Estas diferencias estadísticas confirman que el dataset contiene señales biológicas suficientes para un aprendizaje supervisado eficaz.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{external/images/eda_boxplots.png}
+    \caption{Distribución estadística de las métricas clave extraídas durante el EDA.}
+\end{figure}
+
+Observando detalladamente los diagramas de caja (Figura 3), podemos extraer varias conclusiones empíricas:
+\begin{itemize}
+    \item \textbf{Total Heterogeneity:} La mediana de heterogeneidad en las muestras malignas es notablemente superior (en torno a 45) en comparación con las benignas (aprox. 35). Además, el primer cuartil de la clase maligna se sitúa casi a la altura de la mediana benigna, demostrando una mayor varianza estructural en melanomas.
+    \item \textbf{Avg Asymmetry Score:} Ambas clases presentan una gran cantidad de valores atípicos inferiores, pero las distribuciones intercuartílicas están muy comprimidas en la zona alta (valores de 0.48-0.49). Esto sugiere que, por sí sola, la asimetría media es una característica ruidosa, aunque combinada con otras métricas aporta valor.
+    \item \textbf{Brightness:} Existe una diferencia palpable en la luminosidad. Las lesiones benignas son generalmente más claras (mediana $\sim$160-170) con una dispersión amplia, mientras que las malignas son consistentemente más oscuras (mediana $\sim$130-140) y presentan una desviación estándar menor.
+\end{itemize}

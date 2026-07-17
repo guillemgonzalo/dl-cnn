@@ -1,0 +1,12 @@
+\section{Estrategias de Aumento de Datos}
+Para combatir el sobreajuste (\textit{overfitting}) y mejorar la robustez del modelo, se ha implementado una estrategia de \textit{Data Augmentation} modular.
+
+\subsection{Pipeline de Transformación}
+Se ha utilizado el patrón \textit{Composite} para aplicar una secuencia de transformaciones aleatorias.
+
+\lstinputlisting[firstline=45, lastline=55, caption=Pipeline de aumento de datos.]{external/app/eda/data_augmentation.py}
+
+\subsection{Transformaciones Implementadas}
+Se incluyen rotaciones, volteos y ajustes de brillo para simular la variabilidad de la fotografía clínica.
+
+\lstinputlisting[firstline=35, lastline=43, caption=Implementación de la transformación de brillo.]{external/app/eda/data_augmentation.py}

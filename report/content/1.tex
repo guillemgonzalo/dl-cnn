@@ -1,0 +1,15 @@
+\section{Introducción y Preparación de Datos}
+El proyecto se ha estructurado siguiendo principios de diseño modular para asegurar la escalabilidad. La arquitectura se divide en paquetes especializados: \texttt{cnn} para el núcleo de aprendizaje, \texttt{data} para la persistencia, \texttt{image} para el procesamiento de visión y \texttt{eda} para el análisis estadístico.
+
+\subsection{Estructura del Directorio}
+\begin{itemize}
+    \item \texttt{app/cnn/}: Modelos, entrenamiento y evaluación.
+    \item \texttt{app/data/}: Lógica de extracción e infraestructura de archivos.
+    \item \texttt{app/image/}: Algoritmos de super-resolución y análisis de imagen.
+    \item \texttt{app/eda/}: Motores de comparación estadística.
+\end{itemize}
+
+\subsection{Gestión Automatizada de Datos}
+Se ha implementado el patrón \textit{Command} en la clase \texttt{MelanomaDataService} para desacoplar la lógica de movimiento de archivos de la estrategia de organización.
+
+\lstinputlisting[firstline=54, lastline=65, caption=Lógica de organización jerárquica del dataset.]{external/app/data/file_manager.py}

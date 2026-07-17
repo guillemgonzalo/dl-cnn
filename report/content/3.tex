@@ -1,0 +1,12 @@
+\section{Análisis de Patrones Biométricos}
+Siguiendo los protocolos médicos tradicionales, se ha implementado un motor de extracción de características inspirado en la regla \textit{ABCDE} del diagnóstico de melanoma.
+
+\subsection{Implementación de Analizadores}
+Se ha utilizado una arquitectura basada en el principio de \textit{Open-Closed}, permitiendo añadir nuevos tipos de análisis sin modificar el servicio principal.
+
+\lstinputlisting[firstline=83, lastline=98, caption=Analizador de asimetría morfológica.]{external/app/image/image_processing.py}
+
+\subsection{Análisis Cromático}
+Para la detección de policromía, se calcula la varianza de color en cada canal.
+
+\lstinputlisting[firstline=65, lastline=76, caption=Cálculo de heterogeneidad cromática.]{external/app/image/image_processing.py}

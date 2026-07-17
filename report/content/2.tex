@@ -1,0 +1,26 @@
+\section{Mejora de Imagen: Super-Resolución y Filtros}
+Dada la naturaleza de las capturas dermatológicas, many muestras originales carecían de la resolución necesaria para identificar micro-estructuras celulares. Para mitigar esto, se ha implementado un pipeline de pre-procesamiento avanzado.
+
+\subsection{Super-Resolución mediante FSRCNN}
+Se ha integrado una red \textit{Fast Super-Resolution CNN} (FSRCNN) que realiza un escalado inteligente x4. 
+
+\lstinputlisting[firstline=133, lastline=165, caption=Arquitectura de la red FSRCNN.]{external/app/image/image_processing.py}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{external/images/summary_benign.png}
+    \caption{Muestras de lesiones benignas procesadas con Super-Resolución.}
+\end{figure}
+
+Como se puede observar en la Figura 1, las lesiones benignas presentan una morfología predominantemente regular y circular u ovalada. Su coloración tiende a ser homogénea (tonalidades rojizas y rosadas), con bordes suaves que se difuminan gradualmente en la piel circundante. La estructura interna es poco caótica, careciendo de marcas asimétricas severas.
+
+\subsection{Refinamiento Laplaciano}
+Tras la super-resolución, se aplica un filtro Laplaciano para enfatizar los bordes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{external/images/summary_malignant.png}
+    \caption{Muestras de lesiones malignas con realce de bordes mediante Laplaciano.}
+\end{figure}
+
+En claro contraste, las muestras de la Figura 2 (lesiones malignas) revelan una asimetría estructural significativa. Se aprecia claramente el fenómeno de policromía, con la coexistencia de áreas marrón oscuro, negro y rojo. Los bordes son irregulares, dentados y abruptos, y la textura interna muestra signos de desorganización biológica. Adicionalmente, algunas de estas imágenes presentan artefactos clínicos, como marcas de tinta azul o morada y reglas de medición.

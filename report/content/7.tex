@@ -1,0 +1,10 @@
+\section{Arquitectura MelanomaNet y Entrenamiento}
+La arquitectura \textit{MelanomaNet} se ha diseñado específicamente para este problema, priorizando la eficiencia.
+
+\subsection{Implementación del Modelo}
+\lstinputlisting[firstline=31, lastline=60, caption=Implementación de la arquitectura MelanomaNet.]{external/app/cnn/model.py}
+
+\subsection{Lógica de Entrenamiento}
+Se ha implementado un entrenador robusto que orquesta el ciclo de vida del modelo.
+
+\lstinputlisting[firstline=112, lastline=125, caption=Bucle principal de entrenamiento y validación.]{external/app/cnn/trainer.py}

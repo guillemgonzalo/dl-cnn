@@ -1,0 +1,23 @@
+\section{Evaluación Final y Conclusiones}
+La evaluación final del sistema se llevó a cabo sobre el dataset de \textit{Test}, un conjunto de datos que el modelo no ha visto en ninguna fase del entrenamiento.
+
+\subsection{Lógica de Evaluación}
+Se han utilizado métricas de grado médico para asegurar la fiabilidad del sistema.
+
+\lstinputlisting[firstline=16, lastline=30, caption=Cálculo de métricas finales sobre el conjunto de Test.]{external/app/cnn/evaluation.py}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{external/images/confusion_matrix.png}
+    \caption{Matriz de confusión obtenida sobre el conjunto de datos de Test.}
+\end{figure}
+
+Los resultados plasmados en la Matriz de Confusión (Figura 5) revelan de forma clara el comportamiento predictivo del modelo:
+\begin{itemize}
+    \item El modelo identificó correctamente \textbf{938 lesiones benignas} (Verdaderos Negativos) cometiendo tan solo 62 errores (Falsos Positivos), lo que demuestra una altísima especificidad para descartar casos sanos.
+    \item En cuanto a los casos clínicos graves, el modelo detectó de forma acertada \textbf{780 lesiones malignas} (Verdaderos Positivos).
+    \item Sin embargo, el modelo clasificó erróneamente 220 melanomas como benignos (Falsos Negativos). En un contexto médico, este es el error más crítico que se debe minimizar en futuras iteraciones, por ejemplo, ajustando el umbral de decisión o penalizando más este tipo de fallo en la función de pérdida durante el entrenamiento.
+\end{itemize}
+
+\subsection{Conclusiones Finales}
+El proyecto ha demostrado con éxito que es posible construir un pipeline de diagnóstico oncológico robusto bajo restricciones estrictas. La combinación de técnicas de visión clásica (SR, Laplaciano) con aprendizaje profundo y optimización automática (Optuna) ha permitido alcanzar métricas competitivas con una arquitectura de apenas 200k parámetros.
